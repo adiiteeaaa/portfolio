@@ -104,23 +104,51 @@ article:hover{border-color:#d98aad}
 #bg{z-index:5;opacity:1}
 #wire{display:none}
 
-/* Toolkit: bubbles whose tools branch out around them */
-main>.bubbles{max-width:none;display:flex;justify-content:space-between;align-items:center;height:330px;padding:0 70px}
-.node{position:relative;flex:1;height:118px;display:flex;justify-content:center;align-items:center;transition:opacity .3s}
-.node.off{opacity:.4}.node.open{opacity:1;z-index:6}
-.bubbles:has(.open) .node:not(.open){opacity:.12}
-.node button{position:relative;z-index:2;width:104px;height:104px;padding:6px;border-radius:50%;border:1.5px solid #e6a3c2;background:#fffafc;color:#b83c78;font-weight:600;box-shadow:0 8px 24px #c65a8b12;animation:float 4s ease-in-out infinite alternate}
-.node.open button{animation:none;background:#f8e5ee;border-color:#d85b97}
-@keyframes float{to{translate:0 -8px}}
-.node svg{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;stroke:#d85b97;stroke-width:1.4;stroke-dasharray:5 5;opacity:0;transition:opacity .25s;pointer-events:none}
-.node span{position:absolute;left:50%;top:50%;z-index:1;translate:-50% -50%;width:max-content;max-width:100px;text-align:center;padding:6px 12px;border:1.5px solid #e6a3c2;border-radius:50%/50%;background:#fff;color:#51454d;font-size:.76rem;line-height:1.25;opacity:0;visibility:hidden;transition:.3s}
-.node.open span{opacity:1;visibility:visible;left:var(--px);top:var(--py)}
-.node.open svg{opacity:.8}
-@media(max-width:759px){
- main>.bubbles{flex-wrap:wrap;justify-content:center;height:auto;padding:0;row-gap:8px}
- .node{flex:0 0 50%;height:120px;transition:height .3s,opacity .3s}
- .node.open{flex-basis:100%;height:300px}
- .node button{width:92px;height:92px}
+/* Simple toolkit: quiet cards and soft pink tool chips */
+main>.toolkit-grid{
+  max-width:1020px;
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:12px;
+  margin:10px auto 0;
+}
+.tool-group{
+  min-width:0;
+  padding:16px 14px;
+  border:1px solid #eadfe4;
+  border-radius:14px;
+  background:#fffdfa;
+  box-shadow:0 6px 20px #49303a08;
+  transition:border-color .2s,transform .2s;
+}
+.tool-group:hover{border-color:#e8a6c4;transform:translateY(-2px)}
+.tool-group h3{
+  margin:0 0 12px;
+  color:#b83c78;
+  font-size:.95rem;
+  font-weight:600;
+}
+.tool-list{display:flex;flex-wrap:wrap;gap:7px}
+.tool-list span{
+  display:inline-flex;
+  align-items:center;
+  padding:5px 9px;
+  border:1px solid #eee2e7;
+  border-radius:7px;
+  background:#f8f1f4;
+  color:#51454d;
+  font-size:.76rem;
+  line-height:1.35;
+}
+@media(max-width:850px){
+  main>.toolkit-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  main>.toolkit-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .tool-group{padding:13px 11px}
+}
+@media(max-width:360px){
+  main>.toolkit-grid{grid-template-columns:1fr}
 }
 
 /* Top bar: availability and connect */
@@ -256,12 +284,27 @@ main>.bubbles{
 <a class="cta" href="#work">See my experience</a></div></div>
 
 <h2>My <span>Toolkit</span></h2>
-<div class="bubbles">
-<div class="node" data-t="dev"><svg aria-hidden="true"></svg><button aria-expanded="false">Languages</button><div class="tools-popup"><span>JavaScript</span><span>HTML5</span><span>CSS3</span></div></div>
-<div class="node" data-t="design dev"><svg aria-hidden="true"></svg><button aria-expanded="false">Frontend</button><div class="tools-popup"><span>React.js</span><span>Responsive web design</span></div></div>
-<div class="node" data-t="dev"><svg aria-hidden="true"></svg><button aria-expanded="false">Backend</button><div class="tools-popup"><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>Postgre&shy;SQL</span></div></div>
-<div class="node" data-t="design"><svg aria-hidden="true"></svg><button aria-expanded="false">Design</button><div class="tools-popup"><span>Figma</span><span>Photo&shy;shop</span><span>Illus&shy;trator</span><span>Canva</span><span>User research</span><span>Wire&shy;framing</span><span>Proto&shy;typing</span></div></div>
-<div class="node" data-t="dev"><svg aria-hidden="true"></svg><button aria-expanded="false">Tools</button><div class="tools-popup"><span>Git</span><span>GitHub</span><span>VS Code</span><span>Postman</span><span>Machine learning</span></div></div>
+<div class="toolkit-grid">
+  <section class="tool-group" data-t="dev">
+    <h3>Languages</h3>
+    <div class="tool-list"><span>JavaScript</span><span>HTML5</span><span>CSS3</span></div>
+  </section>
+  <section class="tool-group" data-t="design dev">
+    <h3>Frontend</h3>
+    <div class="tool-list"><span>React.js</span><span>Responsive web design</span></div>
+  </section>
+  <section class="tool-group" data-t="dev">
+    <h3>Backend</h3>
+    <div class="tool-list"><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>PostgreSQL</span></div>
+  </section>
+  <section class="tool-group" data-t="design">
+    <h3>Design</h3>
+    <div class="tool-list"><span>Figma</span><span>Photoshop</span><span>Illustrator</span><span>Canva</span><span>User research</span><span>Wireframing</span><span>Prototyping</span></div>
+  </section>
+  <section class="tool-group" data-t="dev">
+    <h3>Tools</h3>
+    <div class="tool-list"><span>Git</span><span>GitHub</span><span>VS Code</span><span>Postman</span><span>Machine learning</span></div>
+  </section>
 </div>
 <h2 id="work">Valuable <span>Experience</span></h2>
 <article><div class="top"><h3>UI/UX Designer and Developer</h3><time>July 2025 - Present</time></div><h4>PXLR Studios</h4><p>Leading client projects from brand identity to deployed website.</p><details><summary>Know more</summary><ul><li>Turn business requirements into cohesive digital experiences</li><li>Handle client communication, prototyping and development</li></ul></details></article>
@@ -331,23 +374,7 @@ if(!still){
   if(sparkles.length===1)requestAnimationFrame(sparkleFrame);
  });
 }
-const nodes=[...$('.node')];
-function openNode(n){
- nodes.forEach(k=>{k.classList.toggle('open',k===n);k.querySelector('button').setAttribute('aria-expanded',k===n)});
- if(n)draw(n);
-}
-function draw(n){}
-let timer;
-nodes.forEach(n=>{
- const b=n.querySelector('button');
- n.onpointerenter=e=>{if(e.pointerType==='mouse'&&innerWidth>=760){clearTimeout(timer);openNode(n)}};
- n.onpointerleave=e=>{if(e.pointerType==='mouse'&&innerWidth>=760)timer=setTimeout(()=>openNode(null),350)};
- b.onfocus=()=>{if(b.matches(':focus-visible'))openNode(n)};
- b.onclick=()=>openNode(n.classList.contains('open')&&!(innerWidth>=760&&matchMedia('(hover:hover)').matches)?null:n);
-});
-addEventListener('click',e=>{if(!e.target.closest('.node'))openNode(null)});
-addEventListener('keydown',e=>{if(e.key==='Escape')openNode(null)});
-addEventListener('resize',()=>openNode(null));
+
 </script>
 </body>
 </html>
